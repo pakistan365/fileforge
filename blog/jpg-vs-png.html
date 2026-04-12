@@ -1,0 +1,30 @@
+ (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/blog/jpg-vs-png.html b/blog/jpg-vs-png.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0b05e3d67f78ce36b33a75ee187066d4f396d7a
+--- /dev/null
++++ b/blog/jpg-vs-png.html
+@@ -0,0 +1,20 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="UTF-8">
++<meta name="viewport" content="width=device-width, initial-scale=1.0">
++<title>JPG vs PNG: Which Format Should You Use? | FileForge Blog</title>
++<meta name="description" content="When to use JPG and when PNG is better for quality and transparency.">
++<link rel="preconnect" href="https://fonts.googleapis.com">
++<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
++<link rel="stylesheet" href="../style.css">
++</head>
++<body>
++<section class="tool-page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="../blog.html">Blog</a><span>›</span><span>JPG vs PNG</span></div><h1>JPG vs PNG: Which Format Should You Use?</h1></div></section>
++<main class="container" style="padding:40px 0 70px;max-width:900px">
++  <p>Use JPG for photos and smaller file sizes. Use PNG for graphics, logos, screenshots, or whenever transparency is required.</p>
++  <p>You can switch formats using <a href="../convert-image.html">Convert Image</a>.</p>
++</main>
++<script src="../main.js"></script>
++</body>
++</html>
+ 
+EOF
+)
