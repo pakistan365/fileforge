@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to JPG Online Free | FileForge</title>
+<meta name="description" content="Convert PDF pages to JPG images online free. Each page becomes an image. No signup, instant download.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<header id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo-link"><span class="logo-icon">⬡</span><span class="logo-text">File<strong>Forge</strong></span></a>
+    <nav class="main-nav">
+      <div class="nav-dropdown">
+        <button class="nav-btn">PDF Tools ▾</button>
+        <div class="dropdown-menu"><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="compress.html">Compress PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="watermark.html">Add Watermark</a><a href="protect-pdf.html">Protect PDF</a></div>
+      </div>
+      <div class="nav-dropdown">
+        <button class="nav-btn">Image Tools ▾</button>
+        <div class="dropdown-menu"><a href="jpg-to-pdf.html">JPG to PDF</a><a href="compress-image.html">Compress Image</a><a href="resize-image.html">Resize Image</a><a href="convert-image.html">Convert Image</a></div>
+      </div>
+      <a href="ai-assistant.html" class="nav-link">✨ AI Assistant</a>
+    </nav>
+    <div class="header-actions"><button class="dark-btn" onclick="toggleDark()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</header>
+<section class="tool-page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>PDF Tools</span><span>›</span><span>PDF to JPG</span></div>
+    <h1>PDF to JPG</h1>
+    <p>Convert every PDF page into a high-quality JPG or PNG image — runs entirely in your browser.</p>
+  </div>
+</section>
+<div class="container"><div class="ad-slot ad-leaderboard"><span>Advertisement</span></div></div>
+<div class="container tool-layout">
+  <div class="tool-main">
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept="application/pdf" aria-label="Upload PDF">
+      <span class="upload-icon">🖼</span>
+      <h3>Drop your PDF here</h3>
+      <p>One PDF file</p>
+      <div class="upload-btn-fake">Select PDF</div>
+    </div>
+    <div id="fileList" class="file-list"></div>
+    <div class="settings-panel" id="settingsPanel" style="display:none">
+      <h3>⚙ Conversion Settings</h3>
+      <div class="setting-row">
+        <label>Image format</label>
+        <select id="imgFmt" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;">
+          <option value="image/jpeg">JPG</option>
+          <option value="image/png">PNG (lossless)</option>
+          <option value="image/webp">WEBP</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label>Resolution</label>
+        <select id="dpi" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;">
+          <option value="1">72 DPI (screen)</option>
+          <option value="2" selected>144 DPI (good)</option>
+          <option value="3">216 DPI (high)</option>
+          <option value="4">288 DPI (print)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label>Quality (JPG/WEBP)</label>
+        <input type="range" min="50" max="100" value="90" id="quality" oninput="document.getElementById('qualVal').textContent=this.value+'%'">
+        <span class="setting-val" id="qualVal">90%</span>
+      </div>
+      <div id="pageInfo" style="font-size:13px;color:var(--text2);margin-top:4px"></div>
+    </div>
+    <button class="process-btn" id="convertBtn" onclick="convertPDFtoImages()" disabled>Convert to Images</button>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-label"><span id="progressMsg">Converting…</span><span id="progressPct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div id="resultSection" style="display:none;margin-top:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+        <h3 style="font-size:16px;font-weight:700;color:#15803d">✓ Conversion complete!</h3>
+        <button class="download-btn" id="downloadAllBtn" style="padding:8px 18px;font-size:13px">⬇ Download All as ZIP</button>
+      </div>
+      <div id="pageGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px"></div>
+    </div>
+  </div>
+  <aside class="tool-sidebar">
+    <div class="ad-slot" style="height:250px;margin-bottom:24px"><span>Advertisement</span></div>
+    <div class="related-tools"><h3>Related Tools</h3><div class="related-list">
+      <a href="jpg-to-pdf.html" class="related-item">📄 JPG to PDF</a>
+      <a href="merge.html" class="related-item">⊕ Merge PDF</a>
+      <a href="compress.html" class="related-item">🗜 Compress PDF</a>
+    </div></div>
+  </aside>
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><a href="index.html" class="logo-link"><span class="logo-icon">⬡</span><span class="logo-text">File<strong>Forge</strong></span></a><p>Free online PDF & image tools.<br>No signup. 100% free forever.</p></div>
+    <div class="footer-col"><h4>PDF Tools</h4><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a></div>
+    <div class="footer-col"><h4>Image Tools</h4><a href="jpg-to-pdf.html">JPG to PDF</a><a href="compress-image.html">Compress Image</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© 2026 Talha Ramzan — FileForge.</span></div></div>
+</footer>
+<script src="main.js"></script>
+<script>
+// Set PDF.js worker
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+var uploadedFile = null;
+var pdfPageCount = 0;
+var pageBlobs = [];
+
+var zone = initUploadZone('uploadZone', 'fileInput', 'fileList', {
+  accept: 'application/pdf', single: true,
+  onChange: async function(files) {
+    uploadedFile = files.length ? files[0] : null;
+    var btn = document.getElementById('convertBtn');
+    if (!files.length) { btn.disabled = true; document.getElementById('settingsPanel').style.display = 'none'; return; }
+    try {
+      var ab = await files[0].arrayBuffer();
+      var pdf = await pdfjsLib.getDocument({ data: ab }).promise;
+      pdfPageCount = pdf.numPages;
+      document.getElementById('pageInfo').textContent = '📄 ' + pdfPageCount + ' page' + (pdfPageCount > 1 ? 's' : '') + ' detected';
+      document.getElementById('settingsPanel').style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Convert ' + pdfPageCount + ' Page' + (pdfPageCount > 1 ? 's' : '') + ' to Images';
+    } catch(e) { alert('Could not read PDF: ' + e.message); }
+  }
+});
+
+async function convertPDFtoImages() {
+  if (!uploadedFile) return;
+  var btn = document.getElementById('convertBtn');
+  btn.disabled = true; btn.textContent = 'Converting…';
+  showProgress('progressWrap');
+  document.getElementById('resultSection').style.display = 'none';
+  pageBlobs = [];
+
+  var scale = parseFloat(document.getElementById('dpi').value);
+  var fmt = document.getElementById('imgFmt').value;
+  var quality = parseInt(document.getElementById('quality').value) / 100;
+  var ext = fmt === 'image/jpeg' ? '.jpg' : fmt === 'image/png' ? '.png' : '.webp';
+  var baseName = uploadedFile.name.replace(/\.pdf$/i, '');
+
+  try {
+    var ab = await uploadedFile.arrayBuffer();
+    var pdf = await pdfjsLib.getDocument({ data: ab }).promise;
+    var n = pdf.numPages;
+
+    for (var i = 1; i <= n; i++) {
+      document.getElementById('progressFill').style.width = Math.round((i-1)/n*90) + '%';
+      document.getElementById('progressPct').textContent = Math.round((i-1)/n*90) + '%';
+      document.getElementById('progressMsg').textContent = 'Rendering page ' + i + ' of ' + n + '…';
+
+      var page = await pdf.getPage(i);
+      var viewport = page.getViewport({ scale: scale });
+      var canvas = document.createElement('canvas');
+      canvas.width = viewport.width; canvas.height = viewport.height;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+      var blob = await new Promise(function(res) {
+        canvas.toBlob(res, fmt, fmt === 'image/png' ? undefined : quality);
+      });
+      pageBlobs.push({ name: baseName + '_page' + String(i).padStart(2,'0') + ext, blob: blob, url: URL.createObjectURL(blob) });
+    }
+
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressPct').textContent = '100%';
+    document.getElementById('progressMsg').textContent = 'Done!';
+    await new Promise(r => setTimeout(r, 300));
+    hideProgress('progressWrap');
+    renderResults();
+  } catch(e) { hideProgress('progressWrap'); alert('Conversion failed: ' + e.message); }
+  btn.disabled = false; btn.textContent = 'Convert Again';
+}
+
+function renderResults() {
+  var grid = document.getElementById('pageGrid');
+  grid.innerHTML = '';
+  pageBlobs.forEach(function(p, i) {
+    var div = document.createElement('div');
+    div.style.cssText = 'border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg2)';
+    var img = document.createElement('img');
+    img.src = p.url; img.style.cssText = 'width:100%;aspect-ratio:3/4;object-fit:cover;display:block';
+    var info = document.createElement('div');
+    info.style.cssText = 'padding:6px 8px;font-size:11px;color:var(--text2);font-weight:600';
+    info.textContent = 'Page ' + (i+1);
+    var a = document.createElement('a');
+    a.href = p.url; a.download = p.name;
+    a.style.cssText = 'display:block;text-align:center;padding:8px;font-size:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)';
+    a.textContent = '⬇ Download';
+    div.appendChild(img); div.appendChild(info); div.appendChild(a);
+    grid.appendChild(div);
+  });
+  document.getElementById('resultSection').style.display = 'block';
+  document.getElementById('resultSection').scrollIntoView({ behavior:'smooth', block:'nearest' });
+
+  var oldBtn = document.getElementById('downloadAllBtn');
+  var newBtn = oldBtn.cloneNode(true);
+  oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+  newBtn.addEventListener('click', async function() {
+    newBtn.disabled = true; newBtn.textContent = 'Zipping…';
+    try {
+      var zip = new JSZip();
+      pageBlobs.forEach(function(p) { zip.file(p.name, p.blob); });
+      var blob = await zip.generateAsync({ type: 'blob' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pdf-pages.zip';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    } catch(e) { alert('ZIP error: ' + e.message); }
+    newBtn.disabled = false; newBtn.textContent = '⬇ Download All as ZIP';
+  });
+}
+</script>
+</body>
+</html>
