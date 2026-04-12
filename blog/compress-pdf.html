@@ -1,0 +1,30 @@
+ (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/blog/compress-pdf.html b/blog/compress-pdf.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..d3d7757192dbd42539a4694cb36fcdba3f620ac2
+--- /dev/null
++++ b/blog/compress-pdf.html
+@@ -0,0 +1,20 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="UTF-8">
++<meta name="viewport" content="width=device-width, initial-scale=1.0">
++<title>How to Compress PDF Without Losing Quality | FileForge Blog</title>
++<meta name="description" content="Simple workflow to reduce PDF size while keeping text and images sharp.">
++<link rel="preconnect" href="https://fonts.googleapis.com">
++<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
++<link rel="stylesheet" href="../style.css">
++</head>
++<body>
++<section class="tool-page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="../blog.html">Blog</a><span>›</span><span>Compress PDF</span></div><h1>How to Compress PDF Without Losing Quality</h1></div></section>
++<main class="container" style="padding:40px 0 70px;max-width:900px">
++  <p>Use medium compression first, review clarity, then increase only if needed. Keep vector text when possible and avoid repeated re-exports.</p>
++  <p>Ready to try? Open the <a href="../compress.html">Compress PDF tool</a>.</p>
++</main>
++<script src="../main.js"></script>
++</body>
++</html>
+ 
+EOF
+)
