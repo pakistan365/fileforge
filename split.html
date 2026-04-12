@@ -336,12 +336,8 @@ async function splitPDF() {
     document.getElementById('statFiles').textContent = filesCreated;
     document.getElementById('statSize').textContent = formatBytes(zipBlob.size);
 
-    document.getElementById('downloadBtn').onclick = () => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(zipBlob);
-      a.download = 'split-pages.zip';
-      a.click();
-    };
+     const zipUrl = URL.createObjectURL(zipBlob);
+    bindDownloadAction(document.getElementById('downloadBtn'), zipUrl, 'split-pages.zip');
 
     hideProgress('progressWrap');
     showResult('resultBox');
