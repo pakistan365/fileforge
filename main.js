@@ -36,6 +36,31 @@ function hideProgress(id) {
   var el = document.getElementById(id);
   if (el) el.classList.remove('active');
 }
+function triggerDownload(url, filename) {
+  if (!url) return;
+  var a = document.createElement('a');
+  a.href = url;
+  if (filename) a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function bindDownloadAction(el, url, filename) {
+  if (!el || !url) return;
+  if (el.tagName === 'A') {
+    el.href = url;
+    if (filename) el.download = filename;
+  }
+  // Replace node to avoid duplicated listeners across repeated conversions
+  var newEl = el.cloneNode(true);
+  if (el.parentNode) el.parentNode.replaceChild(newEl, el);
+  newEl.addEventListener('click', function(e) {
+    e.preventDefault();
+    triggerDownload(url, filename);
+  });
+  return newEl;
+}
 
 // ---- Dark Mode (runs immediately on page load) ----
 (function () {
