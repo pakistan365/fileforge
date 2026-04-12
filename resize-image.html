@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resize Image Online Free | FileForge</title>
+<meta name="description" content="Resize images to exact dimensions or percentage online free. JPG, PNG, WEBP. No signup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<header id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo-link"><span class="logo-icon">⬡</span><span class="logo-text">File<strong>Forge</strong></span></a>
+    <nav class="main-nav">
+      <div class="nav-dropdown">
+        <button class="nav-btn">PDF Tools ▾</button>
+        <div class="dropdown-menu"><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="compress.html">Compress PDF</a></div>
+      </div>
+      <div class="nav-dropdown">
+        <button class="nav-btn">Image Tools ▾</button>
+        <div class="dropdown-menu">
+          <a href="jpg-to-pdf.html">JPG to PDF</a><a href="compress-image.html">Compress Image</a><a href="resize-image.html">Resize Image</a><a href="convert-image.html">Convert Image</a><a href="crop-image.html">Crop Image</a>
+        </div>
+      </div>
+      <a href="ai-assistant.html" class="nav-link">✨ AI Assistant</a>
+    </nav>
+    <div class="header-actions"><button class="dark-btn" onclick="toggleDark()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</header>
+<section class="tool-page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Image Tools</span><span>›</span><span>Resize Image</span></div>
+    <h1>Resize Image Online</h1>
+    <p>Change image dimensions by exact pixels or percentage — batch supported.</p>
+  </div>
+</section>
+<div class="container"><div class="ad-slot ad-leaderboard"><span>Advertisement</span></div></div>
+<div class="container tool-layout">
+  <div class="tool-main">
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp" aria-label="Upload images">
+      <span class="upload-icon">↔</span>
+      <h3>Drop images here</h3>
+      <p>JPG, PNG, WEBP — batch supported</p>
+      <div class="upload-btn-fake">Select Images</div>
+    </div>
+    <div id="fileList" class="file-list"></div>
+    <div class="settings-panel" id="settingsPanel" style="display:none">
+      <h3>⚙ Resize Settings</h3>
+      <div class="setting-row">
+        <label>Resize method</label>
+        <select id="resizeMode" onchange="updateResizeUI()" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;">
+          <option value="pixels">By pixels (W × H)</option>
+          <option value="percent">By percentage</option>
+          <option value="maxdim">By max dimension</option>
+        </select>
+      </div>
+      <div id="pixelRow" class="setting-row">
+        <label>Width × Height</label>
+        <div style="display:flex;gap:8px;align-items:center;flex:1">
+          <input type="number" id="targetW" placeholder="Width px" min="1" max="8000" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;">
+          <span>×</span>
+          <input type="number" id="targetH" placeholder="Height px" min="1" max="8000" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;">
+        </div>
+      </div>
+      <div id="percentRow" class="setting-row" style="display:none">
+        <label>Scale %</label>
+        <input type="range" min="5" max="200" value="50" id="scaleSlider" oninput="document.getElementById('scaleVal').textContent=this.value+'%'">
+        <span class="setting-val" id="scaleVal">50%</span>
+      </div>
+      <div id="maxdimRow" class="setting-row" style="display:none">
+        <label>Max dimension (px)</label>
+        <input type="number" id="maxDimVal" value="1280" min="50" max="8000" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;">
+      </div>
+      <div class="setting-row">
+        <label>Keep aspect ratio</label>
+        <input type="checkbox" id="keepAspect" checked style="width:18px;height:18px;cursor:pointer">
+      </div>
+      <div class="setting-row">
+        <label>Output quality</label>
+        <input type="range" min="50" max="100" value="90" id="quality" oninput="document.getElementById('qualVal').textContent=this.value+'%'">
+        <span class="setting-val" id="qualVal">90%</span>
+      </div>
+    </div>
+    <button class="process-btn" id="resizeBtn" onclick="resizeImages()" disabled>Resize Images</button>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-label"><span id="progressMsg">Resizing…</span><span id="progressPct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div id="resultSection" style="display:none;margin-top:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+        <h3 style="font-size:16px;font-weight:700;color:#15803d">✓ Resized!</h3>
+        <button class="download-btn" id="downloadAllBtn" style="padding:8px 18px;font-size:13px">⬇ Download All ZIP</button>
+      </div>
+      <div id="resultCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px"></div>
+    </div>
+  </div>
+  <aside class="tool-sidebar">
+    <div class="ad-slot" style="height:250px;margin-bottom:24px"><span>Advertisement</span></div>
+    <div class="related-tools"><h3>Related Tools</h3><div class="related-list">
+      <a href="compress-image.html" class="related-item">🗜 Compress Image</a>
+      <a href="convert-image.html" class="related-item">🔀 Convert Image</a>
+      <a href="crop-image.html" class="related-item">✂ Crop Image</a>
+    </div></div>
+  </aside>
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><a href="index.html" class="logo-link"><span class="logo-icon">⬡</span><span class="logo-text">File<strong>Forge</strong></span></a><p>Free online PDF & image tools.<br>No signup. 100% free forever.</p></div>
+    <div class="footer-col"><h4>PDF Tools</h4><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="compress.html">Compress PDF</a></div>
+    <div class="footer-col"><h4>Image Tools</h4><a href="resize-image.html">Resize Image</a><a href="compress-image.html">Compress Image</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© 2026 Talha Ramzan — FileForge.</span></div></div>
+</footer>
+<script src="main.js"></script>
+<script>
+var resizedResults = [];
+
+function updateResizeUI() {
+  var mode = document.getElementById('resizeMode').value;
+  document.getElementById('pixelRow').style.display = mode === 'pixels' ? '' : 'none';
+  document.getElementById('percentRow').style.display = mode === 'percent' ? '' : 'none';
+  document.getElementById('maxdimRow').style.display = mode === 'maxdim' ? '' : 'none';
+}
+
+var zone = initUploadZone('uploadZone', 'fileInput', 'fileList', {
+  accept: 'image/jpeg,image/png,image/webp',
+  onChange: function(files) {
+    document.getElementById('settingsPanel').style.display = files.length ? 'block' : 'none';
+    var btn = document.getElementById('resizeBtn');
+    btn.disabled = !files.length;
+    btn.textContent = files.length ? 'Resize ' + files.length + ' Image' + (files.length > 1 ? 's' : '') : 'Resize Images';
+    if (!files.length) document.getElementById('resultSection').style.display = 'none';
+  }
+});
+
+async function resizeImages() {
+  var files = zone ? zone.getFiles() : [];
+  if (!files.length) return;
+  var btn = document.getElementById('resizeBtn');
+  btn.disabled = true; btn.textContent = 'Processing…';
+  showProgress('progressWrap');
+  document.getElementById('resultSection').style.display = 'none';
+  resizedResults = [];
+
+  var mode = document.getElementById('resizeMode').value;
+  var keepAspect = document.getElementById('keepAspect').checked;
+  var quality = parseInt(document.getElementById('quality').value) / 100;
+
+  try {
+    for (var i = 0; i < files.length; i++) {
+      var file = files[i];
+      var pct = Math.round((i / files.length) * 90);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressPct').textContent = pct + '%';
+      document.getElementById('progressMsg').textContent = 'Resizing ' + (i+1) + '/' + files.length;
+
+      var result = await resizeOne(file, mode, keepAspect, quality);
+      resizedResults.push(result);
+    }
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressPct').textContent = '100%';
+    await new Promise(r => setTimeout(r, 300));
+    hideProgress('progressWrap');
+    renderResults();
+  } catch(e) { hideProgress('progressWrap'); alert('Error: ' + e.message); }
+  btn.disabled = false; btn.textContent = 'Resize Again';
+}
+
+function resizeOne(file, mode, keepAspect, quality) {
+  return new Promise(function(resolve, reject) {
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function() {
+      URL.revokeObjectURL(url);
+      var origW = img.naturalWidth, origH = img.naturalHeight;
+      var newW, newH;
+
+      if (mode === 'pixels') {
+        newW = parseInt(document.getElementById('targetW').value) || origW;
+        newH = parseInt(document.getElementById('targetH').value) || origH;
+        if (keepAspect) {
+          var scaleW = newW / origW, scaleH = newH / origH;
+          var s = Math.min(scaleW, scaleH);
+          newW = Math.round(origW * s); newH = Math.round(origH * s);
+        }
+      } else if (mode === 'percent') {
+        var scale = parseInt(document.getElementById('scaleSlider').value) / 100;
+        newW = Math.round(origW * scale); newH = Math.round(origH * scale);
+      } else {
+        var maxD = parseInt(document.getElementById('maxDimVal').value) || 1280;
+        if (origW >= origH) { newW = Math.min(origW, maxD); newH = Math.round(origH * newW / origW); }
+        else { newH = Math.min(origH, maxD); newW = Math.round(origW * newH / origH); }
+      }
+
+      var canvas = document.createElement('canvas');
+      canvas.width = newW; canvas.height = newH;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, newW, newH);
+      ctx.drawImage(img, 0, 0, newW, newH);
+
+      var mime = file.type || 'image/jpeg';
+      var ext = mime === 'image/png' ? '.png' : mime === 'image/webp' ? '.webp' : '.jpg';
+      var base = file.name.replace(/\.[^.]+$/, '');
+      canvas.toBlob(function(blob) {
+        if (!blob) { reject(new Error('toBlob failed')); return; }
+        resolve({
+          name: base + '_' + newW + 'x' + newH + ext,
+          blob, url: URL.createObjectURL(blob),
+          w: newW, h: newH,
+          originalSize: file.size, resultSize: blob.size
+        });
+      }, mime, quality);
+    };
+    img.onerror = function() { reject(new Error('Could not load: ' + file.name)); };
+    img.src = url;
+  });
+}
+
+function renderResults() {
+  var cards = document.getElementById('resultCards');
+  cards.innerHTML = '';
+  resizedResults.forEach(function(r) {
+    var div = document.createElement('div');
+    div.style.cssText = 'border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg2)';
+    var img = document.createElement('img');
+    img.src = r.url; img.style.cssText = 'width:100%;aspect-ratio:4/3;object-fit:cover;display:block';
+    var info = document.createElement('div');
+    info.style.cssText = 'padding:8px;font-size:11px;color:var(--text2)';
+    info.innerHTML = '<div style="font-weight:600;color:var(--text);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escHtml(r.name) + '</div>' +
+      '<div>' + r.w + '×' + r.h + 'px · ' + formatBytes(r.resultSize) + '</div>';
+    var a = document.createElement('a');
+    a.href = r.url; a.download = r.name;
+    a.style.cssText = 'display:block;text-align:center;padding:8px;font-size:13px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)';
+    a.textContent = '⬇ Download';
+    div.appendChild(img); div.appendChild(info); div.appendChild(a);
+    cards.appendChild(div);
+  });
+
+  document.getElementById('resultSection').style.display = 'block';
+  document.getElementById('resultSection').scrollIntoView({ behavior:'smooth', block:'nearest' });
+
+  var oldBtn = document.getElementById('downloadAllBtn');
+  var newBtn = oldBtn.cloneNode(true);
+  oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+  newBtn.addEventListener('click', async function() {
+    newBtn.disabled = true; newBtn.textContent = 'Zipping…';
+    try {
+      var zip = new JSZip();
+      resizedResults.forEach(function(r) { zip.file(r.name, r.blob); });
+      var blob = await zip.generateAsync({ type: 'blob' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'resized-images.zip';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    } catch(e) { alert('ZIP error: ' + e.message); }
+    newBtn.disabled = false; newBtn.textContent = '⬇ Download All ZIP';
+  });
+}
+</script>
+</body>
+</html>

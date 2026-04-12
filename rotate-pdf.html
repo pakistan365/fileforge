@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotate PDF Online Free | FileForge</title>
+<meta name="description" content="Rotate pages in your PDF to fix orientation. Free, no signup, instant download.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+<header id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo-link"><span class="logo-icon">⬡</span><span class="logo-text">File<strong>Forge</strong></span></a>
+    <nav class="main-nav">
+      <div class="nav-dropdown">
+        <button class="nav-btn">PDF Tools ▾</button>
+        <div class="dropdown-menu">
+          <a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="compress.html">Compress PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="watermark.html">Add Watermark</a><a href="protect-pdf.html">Protect PDF</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button class="nav-btn">Image Tools ▾</button>
+        <div class="dropdown-menu">
+          <a href="jpg-to-pdf.html">JPG to PDF</a><a href="compress-image.html">Compress Image</a><a href="resize-image.html">Resize Image</a><a href="convert-image.html">Convert Image</a><a href="crop-image.html">Crop Image</a><a href="remove-bg.html">Remove Background</a>
+        </div>
+      </div>
+      <a href="ai-assistant.html" class="nav-link">✨ AI Assistant</a>
+    </nav>
+    <div class="header-actions"><button class="dark-btn" onclick="toggleDark()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</header>
+<section class="tool-page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>PDF Tools</span><span>›</span><span>Rotate PDF</span></div>
+    <h1>Rotate PDF Pages</h1>
+    <p>Fix page orientation — rotate all or individual pages 90°, 180°, or 270°.</p>
+  </div>
+</section>
+<div class="container"><div class="ad-slot ad-leaderboard"><span>Advertisement</span></div></div>
+<div class="container tool-layout">
+  <div class="tool-main">
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept="application/pdf" aria-label="Upload PDF to rotate">
+      <span class="upload-icon">🔄</span>
+      <h3>Drop your PDF here</h3>
+      <p>Single PDF file</p>
+      <div class="upload-btn-fake">Select PDF</div>
+    </div>
+    <div id="fileList" class="file-list"></div>
+    <div class="settings-panel" id="settingsPanel" style="display:none">
+      <h3>⚙ Rotation Settings</h3>
+      <div class="setting-row">
+        <label>Rotate all pages</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onclick="setGlobalRotation(90)" style="padding:8px 18px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:13px;font-weight:600">↻ 90°</button>
+          <button onclick="setGlobalRotation(180)" style="padding:8px 18px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:13px;font-weight:600">↺↻ 180°</button>
+          <button onclick="setGlobalRotation(270)" style="padding:8px 18px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:13px;font-weight:600">↺ 270°</button>
+          <button onclick="setGlobalRotation(0)" style="padding:8px 18px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:13px">Reset All</button>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text2);margin-top:8px">Click page thumbnails below to cycle rotation per page.</p>
+      <div id="pageGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:16px"></div>
+    </div>
+    <button class="process-btn" id="rotateBtn" onclick="rotatePDF()" disabled>Rotate PDF</button>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-label"><span id="progressMsg">Rotating…</span><span id="progressPct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div id="resultBox" style="display:none;margin-top:24px;padding:24px;background:var(--bg2);border-radius:16px;text-align:center">
+      <div style="font-size:48px;margin-bottom:12px">✅</div>
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:8px">PDF rotated successfully!</h3>
+      <a id="downloadBtn" href="#" download="rotated.pdf" class="download-btn">⬇ Download Rotated PDF</a>
+    </div>
+  </div>
+  <aside class="tool-sidebar">
+    <div class="ad-slot" style="height:250px;margin-bottom:24px"><span>Advertisement</span></div>
+    <div class="related-tools"><h3>Related Tools</h3><div class="related-list">
+      <a href="merge.html" class="related-item">⊕ Merge PDF</a>
+      <a href="split.html" class="related-item">⊘ Split PDF</a>
+      <a href="watermark.html" class="related-item">💧 Watermark</a>
+      <a href="protect-pdf.html" class="related-item">🔒 Protect PDF</a>
+    </div></div>
+  </aside>
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><a href="index.html" class="logo-link"><span class="logo-icon">⬡</span><span class="logo-text">File<strong>Forge</strong></span></a><p>Free online PDF & image tools.<br>No signup. 100% free forever.</p></div>
+    <div class="footer-col"><h4>PDF Tools</h4><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="compress.html">Compress PDF</a><a href="rotate-pdf.html">Rotate PDF</a></div>
+    <div class="footer-col"><h4>Image Tools</h4><a href="jpg-to-pdf.html">JPG to PDF</a><a href="compress-image.html">Compress Image</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© 2026 Talha Ramzan — FileForge.</span></div></div>
+</footer>
+<script src="main.js"></script>
+<script>
+var pdfDoc = null;
+var pageRotations = [];
+
+var zone = initUploadZone('uploadZone', 'fileInput', 'fileList', {
+  accept: 'application/pdf', single: true,
+  onChange: async function(files) {
+    var btn = document.getElementById('rotateBtn');
+    if (!files.length) { btn.disabled = true; document.getElementById('settingsPanel').style.display = 'none'; pdfDoc = null; return; }
+    try {
+      var bytes = await files[0].arrayBuffer();
+      pdfDoc = await PDFLib.PDFDocument.load(bytes);
+      var n = pdfDoc.getPageCount();
+      pageRotations = [];
+      for (var i = 0; i < n; i++) pageRotations.push(pdfDoc.getPage(i).getRotation().angle || 0);
+      document.getElementById('settingsPanel').style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Rotate PDF (' + n + ' pages)';
+      renderPageThumbs();
+    } catch(e) { alert('Could not read PDF: ' + e.message); }
+  }
+});
+
+function renderPageThumbs() {
+  var grid = document.getElementById('pageGrid');
+  grid.innerHTML = '';
+  if (!pdfDoc) return;
+  var n = pdfDoc.getPageCount();
+  for (var i = 0; i < n; i++) {
+    (function(idx) {
+      var div = document.createElement('div');
+      div.id = 'thumb-' + idx;
+      div.style.cssText = 'border:2px solid var(--border);border-radius:8px;padding:8px;text-align:center;cursor:pointer;background:var(--bg2);transition:border-color 0.2s';
+      div.innerHTML = '<div style="font-size:22px">📄</div><div style="font-size:11px;color:var(--text2)">Page '+(idx+1)+'</div><div id="rot-label-'+idx+'" style="font-size:12px;font-weight:700;color:var(--accent)">'+pageRotations[idx]+'°</div>';
+      div.onclick = function() {
+        pageRotations[idx] = (pageRotations[idx] + 90) % 360;
+        document.getElementById('rot-label-'+idx).textContent = pageRotations[idx]+'°';
+        div.style.borderColor = pageRotations[idx] !== 0 ? 'var(--accent)' : 'var(--border)';
+      };
+      grid.appendChild(div);
+    })(i);
+  }
+}
+
+function setGlobalRotation(deg) {
+  if (!pdfDoc) return;
+  pageRotations = pageRotations.map(function() { return deg; });
+  for (var i = 0; i < pageRotations.length; i++) {
+    var lbl = document.getElementById('rot-label-'+i);
+    var th = document.getElementById('thumb-'+i);
+    if (lbl) lbl.textContent = deg+'°';
+    if (th) th.style.borderColor = deg !== 0 ? 'var(--accent)' : 'var(--border)';
+  }
+}
+
+async function rotatePDF() {
+  if (!pdfDoc) return;
+  var btn = document.getElementById('rotateBtn');
+  btn.disabled = true; btn.textContent = 'Processing…';
+  showProgress('progressWrap');
+  document.getElementById('resultBox').style.display = 'none';
+  try {
+    var n = pdfDoc.getPageCount();
+    for (var i = 0; i < n; i++) {
+      document.getElementById('progressFill').style.width = Math.round((i/n)*90)+'%';
+      document.getElementById('progressPct').textContent = Math.round((i/n)*90)+'%';
+      pdfDoc.getPage(i).setRotation(PDFLib.degrees(pageRotations[i]));
+    }
+    document.getElementById('progressFill').style.width = '95%';
+    document.getElementById('progressMsg').textContent = 'Saving…';
+    var bytes = await pdfDoc.save();
+    var blob = new Blob([bytes], { type: 'application/pdf' });
+    var url = URL.createObjectURL(blob);
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressPct').textContent = '100%';
+    await new Promise(r => setTimeout(r, 300));
+    hideProgress('progressWrap');
+    var dl = document.getElementById('downloadBtn');
+    dl.href = url; dl.download = 'rotated.pdf';
+    document.getElementById('resultBox').style.display = 'block';
+    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch(e) { hideProgress('progressWrap'); alert('Rotate failed: ' + e.message); }
+  btn.disabled = false; btn.textContent = 'Rotate Again';
+}
+</script>
+</body>
+</html>
