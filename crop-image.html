@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Image Online Free | FileForge</title>
+<meta name="description" content="Crop images online free. Drag to select the crop area. JPG, PNG, WEBP. No signup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo-link"><span class="logo-icon">⬡</span><span class="logo-text">File<strong>Forge</strong></span></a>
+    <nav class="main-nav">
+      <div class="nav-dropdown">
+        <button class="nav-btn">PDF Tools ▾</button>
+        <div class="dropdown-menu"><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="compress.html">Compress PDF</a></div>
+      </div>
+      <div class="nav-dropdown">
+        <button class="nav-btn">Image Tools ▾</button>
+        <div class="dropdown-menu">
+          <a href="jpg-to-pdf.html">JPG to PDF</a><a href="compress-image.html">Compress Image</a><a href="resize-image.html">Resize Image</a><a href="convert-image.html">Convert Image</a><a href="crop-image.html">Crop Image</a>
+        </div>
+      </div>
+      <a href="ai-assistant.html" class="nav-link">✨ AI Assistant</a>
+    </nav>
+    <div class="header-actions"><button class="dark-btn" onclick="toggleDark()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</header>
+<section class="tool-page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Image Tools</span><span>›</span><span>Crop Image</span></div>
+    <h1>Crop Image Online</h1>
+    <p>Draw a crop region by dragging on the image, then download the cropped result.</p>
+  </div>
+</section>
+<div class="container"><div class="ad-slot ad-leaderboard"><span>Advertisement</span></div></div>
+<div class="container tool-layout">
+  <div class="tool-main">
+    <div class="upload-zone" id="uploadZone" style="display:block">
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" aria-label="Upload image to crop">
+      <span class="upload-icon">✂</span>
+      <h3>Drop image here</h3>
+      <p>JPG, PNG, WEBP — one image at a time</p>
+      <div class="upload-btn-fake">Select Image</div>
+    </div>
+
+    <div id="cropArea" style="display:none;margin-top:24px">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Drag on the image to select the crop region. Use the inputs below for precise control.</p>
+
+      <div style="position:relative;display:inline-block;max-width:100%;cursor:crosshair;user-select:none" id="cropWrapper">
+        <img id="previewImg" style="display:block;max-width:100%;height:auto;border-radius:8px" alt="Preview">
+        <div id="cropRect" style="position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,0.45);display:none;pointer-events:none"></div>
+      </div>
+
+      <div class="settings-panel" style="display:block;margin-top:20px">
+        <h3>⚙ Crop Coordinates (px)</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="setting-row"><label>X (left)</label><input type="number" id="cropX" value="0" min="0" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;" oninput="updateRectFromInputs()"></div>
+          <div class="setting-row"><label>Y (top)</label><input type="number" id="cropY" value="0" min="0" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;" oninput="updateRectFromInputs()"></div>
+          <div class="setting-row"><label>Width</label><input type="number" id="cropW" value="100" min="1" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;" oninput="updateRectFromInputs()"></div>
+          <div class="setting-row"><label>Height</label><input type="number" id="cropH" value="100" min="1" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;" oninput="updateRectFromInputs()"></div>
+        </div>
+        <div class="setting-row" style="margin-top:8px">
+          <label>Preset</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button onclick="applyPreset(1,1)" style="padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:12px">1:1 Square</button>
+            <button onclick="applyPreset(16,9)" style="padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:12px">16:9 Wide</button>
+            <button onclick="applyPreset(4,3)" style="padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:12px">4:3</button>
+            <button onclick="selectAll()" style="padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:12px">Full Image</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="process-btn" onclick="cropImage()">✂ Crop & Download</button>
+    </div>
+  </div>
+  <aside class="tool-sidebar">
+    <div class="ad-slot" style="height:250px;margin-bottom:24px"><span>Advertisement</span></div>
+    <div class="related-tools"><h3>Related Tools</h3><div class="related-list">
+      <a href="resize-image.html" class="related-item">↔ Resize Image</a>
+      <a href="compress-image.html" class="related-item">🗜 Compress Image</a>
+      <a href="convert-image.html" class="related-item">🔀 Convert Image</a>
+    </div></div>
+  </aside>
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><a href="index.html" class="logo-link"><span class="logo-icon">⬡</span><span class="logo-text">File<strong>Forge</strong></span></a><p>Free online PDF & image tools.<br>No signup. 100% free forever.</p></div>
+    <div class="footer-col"><h4>PDF Tools</h4><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="compress.html">Compress PDF</a></div>
+    <div class="footer-col"><h4>Image Tools</h4><a href="crop-image.html">Crop Image</a><a href="resize-image.html">Resize Image</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© 2026 Talha Ramzan — FileForge.</span></div></div>
+</footer>
+<script src="main.js"></script>
+<script>
+var originalImage = null;
+var origW = 0, origH = 0;
+var isDragging = false, startX = 0, startY = 0;
+
+var zone = initUploadZone('uploadZone', 'fileInput', null, {
+  accept: 'image/jpeg,image/png,image/webp', single: true,
+  onChange: function(files) {
+    if (!files.length) return;
+    originalImage = files[0];
+    var url = URL.createObjectURL(files[0]);
+    var img = document.getElementById('previewImg');
+    img.onload = function() {
+      origW = img.naturalWidth; origH = img.naturalHeight;
+      selectAll();
+      document.getElementById('uploadZone').style.display = 'none';
+      document.getElementById('cropArea').style.display = 'block';
+      setupDrag();
+    };
+    img.src = url;
+  }
+});
+
+function setupDrag() {
+  var wrapper = document.getElementById('cropWrapper');
+  var rect = document.getElementById('cropRect');
+
+  wrapper.addEventListener('mousedown', function(e) {
+    var wRect = wrapper.getBoundingClientRect();
+    var imgEl = document.getElementById('previewImg');
+    var scaleX = origW / imgEl.clientWidth;
+    var scaleY = origH / imgEl.clientHeight;
+    startX = (e.clientX - wRect.left) * scaleX;
+    startY = (e.clientY - wRect.top) * scaleY;
+    isDragging = true;
+    rect.style.display = 'block';
+  });
+
+  document.addEventListener('mousemove', function(e) {
+    if (!isDragging) return;
+    var wRect = wrapper.getBoundingClientRect();
+    var imgEl = document.getElementById('previewImg');
+    var scaleX = origW / imgEl.clientWidth;
+    var scaleY = origH / imgEl.clientHeight;
+    var curX = Math.max(0, Math.min(origW, (e.clientX - wRect.left) * scaleX));
+    var curY = Math.max(0, Math.min(origH, (e.clientY - wRect.top) * scaleY));
+    var x = Math.min(startX, curX), y = Math.min(startY, curY);
+    var w = Math.abs(curX - startX), h = Math.abs(curY - startY);
+    document.getElementById('cropX').value = Math.round(x);
+    document.getElementById('cropY').value = Math.round(y);
+    document.getElementById('cropW').value = Math.round(w);
+    document.getElementById('cropH').value = Math.round(h);
+    updateRectDisplay(x, y, w, h);
+  });
+
+  document.addEventListener('mouseup', function() { isDragging = false; });
+}
+
+function updateRectDisplay(x, y, w, h) {
+  var imgEl = document.getElementById('previewImg');
+  var scaleX = imgEl.clientWidth / origW;
+  var scaleY = imgEl.clientHeight / origH;
+  var rect = document.getElementById('cropRect');
+  rect.style.left = (x * scaleX) + 'px';
+  rect.style.top = (y * scaleY) + 'px';
+  rect.style.width = (w * scaleX) + 'px';
+  rect.style.height = (h * scaleY) + 'px';
+  rect.style.display = 'block';
+}
+
+function updateRectFromInputs() {
+  var x = parseInt(document.getElementById('cropX').value) || 0;
+  var y = parseInt(document.getElementById('cropY').value) || 0;
+  var w = parseInt(document.getElementById('cropW').value) || 1;
+  var h = parseInt(document.getElementById('cropH').value) || 1;
+  updateRectDisplay(x, y, w, h);
+}
+
+function selectAll() {
+  document.getElementById('cropX').value = 0;
+  document.getElementById('cropY').value = 0;
+  document.getElementById('cropW').value = origW;
+  document.getElementById('cropH').value = origH;
+  updateRectDisplay(0, 0, origW, origH);
+}
+
+function applyPreset(ratioW, ratioH) {
+  var size = Math.min(origW / ratioW, origH / ratioH);
+  var w = Math.round(size * ratioW), h = Math.round(size * ratioH);
+  var x = Math.round((origW - w) / 2), y = Math.round((origH - h) / 2);
+  document.getElementById('cropX').value = x;
+  document.getElementById('cropY').value = y;
+  document.getElementById('cropW').value = w;
+  document.getElementById('cropH').value = h;
+  updateRectDisplay(x, y, w, h);
+}
+
+function cropImage() {
+  if (!originalImage) return;
+  var x = parseInt(document.getElementById('cropX').value) || 0;
+  var y = parseInt(document.getElementById('cropY').value) || 0;
+  var w = parseInt(document.getElementById('cropW').value) || origW;
+  var h = parseInt(document.getElementById('cropH').value) || origH;
+  x = Math.max(0, Math.min(x, origW - 1));
+  y = Math.max(0, Math.min(y, origH - 1));
+  w = Math.min(w, origW - x);
+  h = Math.min(h, origH - y);
+  if (w < 1 || h < 1) { alert('Invalid crop area.'); return; }
+
+  var fullImg = new Image();
+  var url = URL.createObjectURL(originalImage);
+  fullImg.onload = function() {
+    URL.revokeObjectURL(url);
+    var canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.drawImage(fullImg, x, y, w, h, 0, 0, w, h);
+    var mime = originalImage.type || 'image/jpeg';
+    canvas.toBlob(function(blob) {
+      var ext = mime === 'image/png' ? '.png' : mime === 'image/webp' ? '.webp' : '.jpg';
+      var base = originalImage.name.replace(/\.[^.]+$/, '');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = base + '_cropped' + ext;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }, mime, 0.95);
+  };
+  fullImg.src = url;
+}
+</script>
+</body>
+</html>
