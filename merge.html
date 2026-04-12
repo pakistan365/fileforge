@@ -310,18 +310,7 @@ async function mergePDFs() {
     document.getElementById('statPages').textContent = totalPages;
     document.getElementById('statSize').textContent = formatBytes(blob.size);
 
-    var dlBtn = document.getElementById('downloadBtn');
-    // Remove old listeners by replacing element
-    var newBtn = dlBtn.cloneNode(true);
-    dlBtn.parentNode.replaceChild(newBtn, dlBtn);
-    newBtn.addEventListener('click', function() {
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    });
+       bindDownloadAction(document.getElementById('downloadBtn'), url, name);
 
     hideProgress('progressWrap');
     showResult('resultBox');
