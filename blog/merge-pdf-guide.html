@@ -1,0 +1,30 @@
+ (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/blog/merge-pdf-guide.html b/blog/merge-pdf-guide.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fc5a20e769b0bc5a90514bc59e1526bd0a5ab11
+--- /dev/null
++++ b/blog/merge-pdf-guide.html
+@@ -0,0 +1,20 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="UTF-8">
++<meta name="viewport" content="width=device-width, initial-scale=1.0">
++<title>Merge PDF Files in the Right Order | FileForge Blog</title>
++<meta name="description" content="Quick guide to merging PDFs and arranging pages before export.">
++<link rel="preconnect" href="https://fonts.googleapis.com">
++<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
++<link rel="stylesheet" href="../style.css">
++</head>
++<body>
++<section class="tool-page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="../blog.html">Blog</a><span>›</span><span>Merge PDFs</span></div><h1>Merge PDF Files in the Right Order</h1></div></section>
++<main class="container" style="padding:40px 0 70px;max-width:900px">
++  <p>Before merging, rename files with clear prefixes like 01, 02, and 03 to guarantee the final order. Remove duplicate pages to keep output concise.</p>
++  <p>Use the <a href="../merge.html">Merge PDF tool</a> to combine files in seconds.</p>
++</main>
++<script src="../main.js"></script>
++</body>
++</html>
+ 
+EOF
+)
