@@ -364,10 +364,7 @@ async function convertToPDF() {
     document.getElementById('statPages').textContent = imageFiles.length;
     document.getElementById('statSize').textContent = formatBytes(blob.size);
 
-    document.getElementById('downloadBtn').onclick = () => {
-      const a = document.createElement('a');
-      a.href = url; a.download = outputName; a.click();
-    };
+   bindDownloadAction(document.getElementById('downloadBtn'), url, outputName);
 
     hideProgress('progressWrap');
     showResult('resultBox');
