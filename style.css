@@ -259,11 +259,19 @@ a { text-decoration: none; color: inherit; }
 /* ---- HERO ---- */
 .hero {
   background: var(--bg2);
-  padding: 80px 0 60px;
-  text-align: center;
+  padding: 64px 0 48px;
   border-bottom: 1px solid var(--border);
 }
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 28px;
+}
 
+.hero-main {
+  text-align: center;
+}
 .hero-badge {
   display: inline-block;
   background: #ede9fe;
@@ -282,7 +290,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .hero-title {
-  font-size: clamp(40px, 7vw, 72px);
+  font-size: clamp(34px, 6vw, 62px);
   font-weight: 800;
   color: var(--text);
   letter-spacing: -2px;
@@ -291,7 +299,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .hero-sub {
-  font-size: 18px;
+  font-size: 17px;
   color: var(--text2);
   max-width: 540px;
   margin: 0 auto 32px;
@@ -339,6 +347,41 @@ a { text-decoration: none; color: inherit; }
 }
 
 .hero-stats .dot { opacity: 0.4; }
+.hero-trust-column {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.mini-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+}
+
+.mini-trust-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.mini-trust-item strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.mini-trust-item span {
+  font-size: 11px;
+  color: var(--text2);
+}
 
 /* ---- AD SLOT ---- */
 .ad-slot {
@@ -362,40 +405,6 @@ a { text-decoration: none; color: inherit; }
 .ad-rectangle {
   height: 280px;
   max-width: 336px;
-}
-
-/* ---- TRUST BAR ---- */
-.trust-bar {
-  padding: 28px 0;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.trust-inner {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-}
-
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 13px;
-  color: var(--text2);
-}
-
-.trust-icon {
-  font-size: 28px;
-  flex-shrink: 0;
-}
-
-.trust-item strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 2px;
 }
 
 /* ---- TOOLS SECTION ---- */
